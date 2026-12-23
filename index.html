@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دفتر ما</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="دفتر ما">
+<meta name="claude:search" content="دفتر دو نفره‌ی عاشقانه به فارسی. ثبت دلتنگی، نامه، خاطره، سؤال روز، آرزو و قدردانی، با رنگ‌های گرم شبانه.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&family=Lalezar&family=Gulzar&display=swap" rel="stylesheet">
+<style>
+:root{--card:#ffffff14;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:#2a0f24}
+body{margin:0;min-height:100vh;color:#fff1f3;font:16px/1.8 Vazirmatn,Tahoma,sans-serif;background:linear-gradient(#2a0f24,#5b1f3f) fixed}
+main{max-width:560px;margin:auto;padding:14px}h1{text-align:center;margin:6px}
+nav{display:flex;gap:6px;overflow-x:auto}nav button{flex:none}
+button,input,select,textarea{font:inherit;color:#fff1f3;background:var(--card);border:1px solid #ffb3c655;border-radius:14px;padding:8px 14px}
+input,textarea,select{width:100%;box-sizing:border-box;margin:4px 0}option{color:#000}
+.on,.big{background:#e0527a}.big{width:100%;font-size:22px;margin:6px 0;padding:14px}
+article{background:var(--card);border-radius:18px;padding:12px;margin:10px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+small{color:#ffc2d1}.row{display:flex;gap:6px}.row>*{flex:1}
+.h{position:fixed;bottom:0;pointer-events:none;animation:up 2s forwards;font-size:30px}@keyframes up{to{transform:translateY(-70vh);opacity:0}}
+#view{background:#fff8f0;color:#4a1f33;border-radius:6px 22px 22px 6px;padding:14px;min-height:65vh;box-shadow:-5px 5px 0 #f3d9d0,-10px 10px 0 #e9c2c0,0 18px 30px #0008;transform-origin:right}
+#view button,#view input,#view select,#view textarea{color:#4a1f33;background:#fff;border-color:#e0527a66}#view .big,#view .on{background:#e0527a;color:#fff}#view article{background:#fdeae8}#view small{color:#a14d68}
+.turn{animation:turn .6s}@keyframes turn{from{transform:perspective(900px) rotateY(75deg);opacity:.2}}
+.cover{height:170px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:52px;background-size:cover;background-position:center;text-shadow:0 2px 8px #000a}.cover b{font-size:18px}
+body{background:radial-gradient(circle at 80% 8%,#ff9ebb55,transparent 40%),radial-gradient(circle at 10% 60%,#9d4edd55,transparent 45%),linear-gradient(#1b0b2e,#5b1f4f 55%,#9b3d5f) fixed}
+h1{font-family:Lalezar,Vazirmatn;font-size:40px;text-shadow:0 0 18px #ff8fab}
+#view{border:2px solid #d9a441;outline:1px solid #d9a44188;outline-offset:-8px;background:radial-gradient(circle at top,#fffdf8,#fde4e4)}
+#view .cover{height:250px;border-radius:160px 160px 18px 18px;border:3px solid #d9a441;justify-content:flex-end;padding-bottom:8px;box-sizing:border-box;font-size:30px;box-shadow:0 0 24px #ff8fab99}.cover b{font-family:Lalezar,Vazirmatn;font-size:28px}
+#view .verse{font-family:Gulzar,Vazirmatn;text-align:center;line-height:2.8;background:none;color:#8a1f4a}
+#view .big{border-radius:40px;background:linear-gradient(90deg,#ff5c8a,#b5179e);box-shadow:0 4px 16px #e0527a88}
+.fall{position:fixed;top:-30px;pointer-events:none;z-index:5;animation:fall 9s linear forwards}@keyframes fall{to{transform:translate(60px,105vh) rotate(360deg);opacity:.2}}
+</style></head><body><main><h1>🤍 دفتر ما</h1><nav id="nav"></nav><div id="view">در حال باز شدن…</div></main>
+<script>
+const $=id=>document.getElementById(id);
+const tabs={home:'💞 خانه',miss:'🌙 دلتنگی',letter:'💌 نامه‌ها',memory:'🌹 خاطره‌ها',q:'💬 سؤال امروز',why:'😍 چرا دوستت دارم',first:'🌱 اولین‌ها',mood:'🫶 حال دلم',promise:'💍 قول‌ها',coupon:'🎁 کوپن عشق',dream:'🏡 خونه‌ی رؤیاها',secret:'🤫 نگفته‌ها',wish:'🕊 آرزوها',thanks:'🌷 قدردانی',song:'🎶 آهنگ‌ها',peace:'🤍 آشتی'};
+const art={home:['#ff6f91','#6a1b4d','🌅👫'],miss:['#27306b','#0d0f2b','🌙✨'],letter:['#c76b7e','#6d2f45','💌🕯'],memory:['#d1495b','#5a1a2b','🌹📷'],q:['#7b5ea7','#2e1f4d','☕💬'],why:['#ff8fab','#a4133c','💘'],first:['#74a57f','#2f4f3e','🌱💫'],mood:['#f4a261','#8a3b2e','🫶🌤'],promise:['#b08968','#4a2c2a','💍🤝'],coupon:['#e63973','#5f0f40','🎁🎀'],dream:['#5fa8d3','#1b4965','🏡🌳'],secret:['#4b3f72','#1f1a38','🤫🔮'],wish:['#48a9a6','#1d3557','🕊🌠'],thanks:['#e5989b','#6d6875','🌷💐'],song:['#9d4edd','#3c096c','🎶🎧'],peace:['#90b8c2','#456173','🤍🕊']};
+let assets=null,shown='';
+function cover(V){const [a,b,e]=art[tab],p=items['photo_'+tab]?.text,c=el('div',p?'💞':'',{className:'cover'});c.append(el('b',tabs[tab]));
+ c.style.backgroundImage=p?'linear-gradient(#0003,#0006),url(/_blob/'+encodeURIComponent(p)+')':scene(a,b);V.append(c,el('article',verses[Object.keys(tabs).indexOf(tab)%verses.length],{className:'verse'}));
+ if(assets){const i=el('input',null,{type:'file',accept:'image/*',hidden:true}),k=tab;i.onchange=async()=>{try{const r=await assets.upload(i.files[0]);put('photo_'+k,{type:'photo',text:r.id})}catch(x){alertBox('عکس آپلود نشد: '+x.message)}};
+  V.append(i,el('button','📷 عکس خودتون برای این صفحه',{onclick:()=>i.click()}))}}
+function go(k){tab=k;draw()}
+function scene(a,b){let s='';for(let i=0;i<40;i++)s+='<circle cx="'+(i*97%400)+'" cy="'+(i*53%170)+'" r="'+(1+i%3*.6)+'" fill="#fff" opacity=".8"/>';
+ return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="'+b+'"/><stop offset="1" stop-color="'+a+'"/></linearGradient></defs><rect width="400" height="250" fill="url(#g)"/>'+s+'<circle cx="200" cy="115" r="70" fill="#fff3d6" opacity=".92"/><path d="M0 215Q200 150 400 215V250H0Z" fill="#1c0a22"/><g fill="#1c0a22"><circle cx="184" cy="128" r="13"/><path d="M164 188q2-48 22-47t17 47z"/><circle cx="210" cy="135" r="12"/><path d="M194 188q0-42 17-41t22 41z"/></g><path d="M200 90c-30-20-14-42 0-25 14-17 30 5 0 25" fill="#e63973"/></svg>')+'")'}
+setInterval(()=>{if(document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const p=el('div',['🌸','🌹','💗','✨'][Math.random()*4|0],{className:'fall'});p.style.left=Math.random()*95+'%';document.body.append(p);setTimeout(()=>p.remove(),9000)},900);
+const verses=['هرگز نمیرد آن‌که دلش زنده شد به عشق\nثبت است بر جریده‌ی عالم دوام ما','از صدای سخن عشق ندیدم خوش‌تر\nیادگاری که در این گنبد دوّار بماند','درخت دوستی بنشان که کام دل به بار آرد\nنهال دشمنی برکن که رنج بی‌شمار آرد','هر جا که تو باشی، دلم همان‌جا خانه دارد.','میان همه‌ی آدم‌ها، دلم فقط راه تو را بلد است.'];
+let sx=0,sy=0;addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY});
+addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(e.target.closest('nav,input,textarea')||Math.abs(dx)<70||Math.abs(dx)<2*Math.abs(dy))return;const K=Object.keys(tabs),n=K.indexOf(tab)+(dx>0?1:-1);if(K[n])go(K[n])});
+const Q=['کِی بیشتر از همیشه حس کردی دوستت دارم؟','کدوم خاطره‌مون رو دوست داری دوباره زندگی کنی؟','امروز چی ازم لازم داری؟','چه چیز کوچیک من دلت رو می‌بره؟','یه روز کامل با هم رو چطور می‌گذرونی؟','چی هست که هنوز بهم نگفتی؟','از چی تو رابطه‌مون بیشتر احساس امنیت می‌کنی؟'];
+let tab='home',items={},col=null,me='',ready=false,jar='';
+const fmt=(t,o)=>new Date(t).toLocaleDateString('fa-IR-u-ca-persian',o||{day:'numeric',month:'long',year:'numeric'});
+const today=()=>new Date().toDateString();
+const all=t=>Object.entries(items).filter(([,v])=>v.type==t).sort((a,b)=>b[1].at-a[1].at);
+const who=u=>u==me?(items['name_'+u]?.text||'من'):(items['nick_'+me]?.text||items['name_'+u]?.text||'عشقم');
+function el(tag,text,props){const e=document.createElement(tag);if(text!=null)e.textContent=text;Object.assign(e,props);return e}
+const fail=()=>alertBox('ذخیره نشد. اتصال یا دسترسی «Can edit» را بررسی کن.');
+function alertBox(t){$('view').prepend(el('article',t))}
+function put(id,v){if(v)items[id]=v;else delete items[id];draw();
+ if(col)(v?col.doc(id).set(v):col.doc(id).delete()).catch(fail);else try{localStorage.setItem('us',JSON.stringify(items))}catch(e){fail()}}
+let add=(type,o)=>put(type+'_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),{type,by:me,at:Date.now(),...o});
+function heart(c){const h=el('div',c,{className:'h'});h.style.right=Math.random()*80+'%';document.body.append(h);setTimeout(()=>h.remove(),2000)}
+function form(fields,done){const box=el('article'),inputs=fields.map(([ph,kind,opts])=>{const i=el(kind=='select'?'select':kind=='area'?'textarea':'input',null,{placeholder:ph,title:ph});
+ if(kind=='date'){i.type='date';box.append(el('small',ph))}if(opts)opts.forEach(o=>i.append(el('option',o)));box.append(i);return i});
+ box.append(el('button','ثبت 🤍',{className:'on',onclick:()=>{const v=inputs.map(i=>i.value.trim());if(v[0]){done(v);heart('🤍')}}}));return box}
+function card(id,v){const c=el('article'),locked=v.type=='letter'&&v.open>new Date().toISOString().slice(0,10)&&v.by!=me;
+ c.append(el('small',who(v.by)+' · '+fmt(v.at)+(v.tag?' · '+v.tag:'')),el('div',locked?'🔒 این نامه '+fmt(v.open)+' باز می‌شود.':(v.done?'✅ ':'')+v.text));
+ all('reply').reverse().filter(([,r])=>r.ref==id).forEach(([,r])=>c.append(el('div','↩︎ '+who(r.by)+': '+r.text+' ('+fmt(r.at)+'، '+clock(r.at)+')')));
+ const row=el('div',null,{className:'row'});
+ if(!locked)row.append(el('button','پاسخ',{onclick:()=>{row.replaceWith(form([['پاسخت…']],([t])=>add('reply',{ref:id,text:t})))}}));
+ if(v.type=='wish')row.append(el('button','انجام شد',{onclick:()=>put(id,{...v,done:!v.done})}));
+ if(v.by==me){const x=el('button','حذف',{onclick:()=>x.dataset.s?put(id,null):(x.dataset.s=1,x.textContent='مطمئنی؟')});row.append(x)}
+ c.append(row);return c}
+function home(V){
+ const s=items.start?.text,m=items.meet?.text,days=d=>Math.round((new Date(d)-new Date(new Date().toISOString().slice(0,10)))/864e5);
+ if(s)V.append(el('article','💞 '+(-days(s)).toLocaleString('fa')+' روز با هم'));
+ if(m&&days(m)>=0)V.append(el('article','⏳ '+days(m).toLocaleString('fa')+' روز تا دیدار بعدی'));
+ for(const [type,label,icon] of [['think','💭 یادت افتادم','💗'],['hug','🫂 یه بغل بفرست','🫂'],['kiss','😘 یه بوسه','💋']]){
+  V.append(el('button',label,{className:'big',onclick:()=>{heart(icon);add(type,{})}}));
+  const L=all(type).map(x=>x[1]),mine=L.filter(v=>v.by==me),n=x=>x.length.toLocaleString('fa');
+  V.append(el('small','تو: امروز '+n(mine.filter(v=>new Date(v.at).toDateString()==today()))+' · هفته '+n(mine.filter(v=>Date.now()-v.at<6048e5))+' · کل '+n(mine)+' — از طرف او امروز: '+n(L.filter(v=>v.by!=me&&new Date(v.at).toDateString()==today()))));
+ }
+ const hours={};all('think').forEach(([,v])=>{if(v.by==me){const h=new Date(v.at).getHours();hours[h]=(hours[h]||0)+1}});
+ const top=Object.entries(hours).sort((a,b)=>b[1]-a[1])[0];
+ if(top)V.append(el('article','🕰 بیشتر حوالی ساعت '+Number(top[0]).toLocaleString('fa')+' دلت پیششه.'));
+ V.append(el('button','🫙 یه خاطره از شیشه بیرون بیار',{className:'big',onclick:()=>{const L=all('memory');jar=L.length?L[Math.random()*L.length|0][1].text:'شیشه هنوز خالیه. اولین خاطره رو بنویسید.';draw()}}));
+ if(jar)V.append(el('article',jar));
+ V.append(form([['شروع رابطه‌مون','date']],([d])=>put('start',{type:'set',text:d})),form([['تاریخ دیدار بعدی','date']],([d])=>put('meet',{type:'set',text:d})));
+}
+function draw(){
+ $('nav').replaceChildren(...Object.entries(tabs).map(([k,t])=>el('button',t,{className:k==tab?'on':'',onclick:()=>go(k)})));
+ const V=$('view');V.replaceChildren();if(!ready)return V.append('در حال باز شدن…');
+ if(!items['name_'+me])return V.append(form([['اسم خودت (نه اسم عشقت)']],([t])=>put('name_'+me,{type:'name',text:t})));
+ if(shown!=tab){shown=tab;V.classList.remove('turn');void V.offsetWidth;V.classList.add('turn')}
+ cover(V);if(tab=='home')return home(V);
+ let type=tab,list=all(tab);
+ if(tab=='miss')V.append(form([['چی تو دلته؟','area'],['شدت','select',['یه کم دلتنگم','خیلی دلتنگم','دلم داره پر می‌کشه']]],([text,tag])=>add(type,{text,tag})));
+ if(tab=='letter')V.append(form([['نامه‌ات…','area'],['بسته بماند تا (اختیاری)','date']],([text,open])=>add(type,{text,open})));
+ if(tab=='memory')V.append(form([['خاطره…','area'],['فصل','select',['بهار','تابستان','پاییز','زمستان']]],([text,tag])=>add(type,{text,tag})));
+ if(tab=='q'){const q=Q[Math.floor(Date.now()/864e5)%Q.length];V.append(el('article',q));
+  const answered=list.some(([,v])=>v.by==me&&v.tag==q);
+  if(!answered)V.append(form([['جوابت…','area']],([text])=>add(type,{text,tag:q})),el('small','بعد از جواب دادن، جواب او را می‌بینی.'));
+  list=list.filter(([,v])=>v.by==me||v.tag!=q||answered)}
+ const simple={wish:'یه آرزو یا قرار دو نفره…',thanks:'امروز از تو ممنونم برای…',song:'اسم آهنگ و چیزی که یادت میاره',why:'دوستت دارم چون…',first:'اولین باری که…',mood:'امروز حال دلم…',promise:'بهت قول می‌دم…',coupon:'این کوپن برای: یه پیاده‌روی، یه شام…',dream:'تو خونه‌ی رؤیاهامون…',secret:'چیزی که هنوز بهت نگفتم…'};
+ if(simple[tab])V.append(form([[simple[tab],'area']],([text])=>add(type,{text})));
+ if(tab=='peace')V.append(form([['چی ناراحتم کرد','area'],['الان چی لازم دارم','area']],([a,b])=>add(type,{text:'ناراحتم کرد: '+a+(b?'\nلازم دارم: '+b:'')})));
+ list.forEach(([id,v])=>V.append(card(id,v)));
+}
+(async()=>{
+ if(window.claude)claude.use('assets').then(a=>{assets=a;if(ready)draw()}).catch(()=>{});
+ try{const db=window.claude&&await claude.use('db'),user=db&&await claude.use('user');
+  if(db&&user){me=await user.id();col=db.collection('love');
+   col.onSnapshot(s=>{items={};s.docs.forEach(d=>items[d.id]={...d.data()});
+    const typing=[...document.querySelectorAll('#view input,#view textarea')].some(i=>i.value);
+    ready=true;if(!typing)draw()},fail);return}
+ }catch(e){}
+ me='local';try{items=JSON.parse(localStorage.getItem('us'))||{}}catch(e){}ready=true;draw();
+})();
+</script><style>
+body{background:radial-gradient(circle at 80% 8%,#ffb34755,transparent 40%),linear-gradient(#220c06,#5c1f10 55%,#8a3d14) fixed}h1{text-shadow:0 0 18px #ffb347}
+#view{background:radial-gradient(circle at top,#fffaf0,#f8e6cc)}#view article{background:#f6e2c4}#view .verse{background:none;color:#7a2a12;white-space:pre-line}#view small{color:#8a4b22}
+#view button,#view input,#view select,#view textarea{color:#46200f;border-color:#b5651d88}#view .on,#view .big,.on{background:linear-gradient(90deg,#b23a1e,#d9822b);color:#fff;box-shadow:0 3px 10px #b23a1e55}#view .cover{box-shadow:0 0 24px #ffb34788;position:relative;overflow:hidden;background-size:cover}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cover b{position:relative}.media{width:100%;max-height:320px;border-radius:14px;object-fit:contain}
+.fall{font-size:0;width:17px;height:22px;border-radius:90% 8% 90% 55%;background:radial-gradient(circle at 30% 75%,#ffb08a,#c4301c 45%,#6e0f0a);box-shadow:inset -3px 2px 5px #0005;animation-name:petal}
+.fall:nth-of-type(odd){width:12px;height:16px;animation-duration:12s}@keyframes petal{25%{transform:translate(45px,26vh) rotate3d(1,1,0,160deg)}50%{transform:translate(-20px,52vh) rotate3d(0,1,1,300deg)}75%{transform:translate(50px,78vh) rotate3d(1,0,1,460deg)}to{transform:translate(0,108vh) rotate3d(1,1,1,620deg)}}
+</style><script>
+Object.assign(tabs,{ifonly:'🍂 ای کاش',fal:'🔮 فال امروز'});art.ifonly=art.fal=[];
+const warm=[['#e8893a','#6b1d12'],['#7a3b1e','#1f0d08'],['#c4622d','#4a1a10'],['#a62b1f','#3b0d0a'],['#d9a441','#5a2d0c']];
+Object.keys(art).forEach((k,i)=>art[k]=warm[i%5]);
+const dayNo=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const poems=[...verses,'چای که دم می‌کشد\nنام تو\nاز بخارش بالا می‌آید.','تو که می‌خندی\nساعت‌ها\nراهشان را گم می‌کنند.','دلتنگی\nپنجره‌ای‌ست\nکه همیشه رو به تو باز می‌ماند.','دستت را بده\nزمستان\nاز همین‌جا تمام می‌شود.','من از تمام راه‌ها\nهمان را بلدم\nکه به صدای تو می‌رسد.','کنار تو\nسکوت هم\nحرف عاشقانه می‌زند.','برایت فانوسی گذاشته‌ام\nلب همین شب\nکه گم نشوی از خیالم.'];
+const fals=[['الا یا ایها الساقی ادر کأساً و ناولها\nکه عشق آسان نمود اول ولی افتاد مشکل‌ها','سختی‌ها بخشی از راه‌اند؛ با حوصله کنار هم بمانید.'],['مژده ای دل که مسیحا نفسی می‌آید\nکه ز انفاس خوشش بوی کسی می‌آید','خبر خوشی در راه است.'],['یوسف گمگشته بازآید به کنعان غم مخور\nکلبهٔ احزان شود روزی گلستان غم مخور','امیدت را نگه دار؛ دلتنگی ماندنی نیست.'],['دوش وقت سحر از غصه نجاتم دادند\nواندر آن ظلمت شب آب حیاتم دادند','گشایشی نزدیک است.'],['دل می‌رود ز دستم صاحب‌دلان خدا را\nدردا که راز پنهان خواهد شد آشکارا','حرف دلت را با مهربانی بگو.'],['درخت دوستی بنشان که کام دل به بار آرد\nنهال دشمنی برکن که رنج بی‌شمار آرد','امروز دلخوری را کنار بگذار.'],['سال‌ها دل طلب جام جم از ما می‌کرد\nوآنچه خود داشت ز بیگانه تمنا می‌کرد','آنچه دنبالش هستی نزدیک توست.'],['رسید مژده که ایام غم نخواهد ماند\nچنان نماند چنین نیز هم نخواهد ماند','این روزها هم می‌گذرند.'],['فاش می‌گویم و از گفتهٔ خود دلشادم\nبندهٔ عشقم و از هر دو جهان آزادم','با دلت روراست باش.'],['در ازل پرتو حسنت ز تجلی دم زد\nعشق پیدا شد و آتش به همه عالم زد','عشق را جدی و عزیز بدار.']];
+let pending=null,draft=null;
+const blob=id=>'/_blob/'+encodeURIComponent(id);
+const show=(src,video)=>el(video?'video':'img',null,{src,controls:true,playsInline:true,className:'media'});
+function picker(accept,cb,label){const i=el('input',null,{type:'file',accept,hidden:true});i.onchange=()=>i.files[0]&&cb(i.files[0]);const w=el('div');w.append(i,el('button',label,{onclick:()=>i.click()}));return w}
+const form0=form;form=(f,done)=>{const box=form0(f,done);if(assets&&tab!='home'&&items['name_'+me]){const pre=el('div');box.insertBefore(picker('image/*,video/*',file=>{pending={file,tab};pre.replaceChildren(show(URL.createObjectURL(file),file.type.startsWith('video')))},'📎 عکس یا فیلم این خاطره'),box.lastChild);box.insertBefore(pre,box.lastChild)}return box};
+const add0=add;add=async(type,o)=>{const p=pending&&pending.tab==tab&&type!='reply'?pending:null;if(p){pending=null;try{const r=await assets.upload(p.file);o={...o,media:r.id,video:p.file.type.startsWith('video')}}catch(e){add0(type,o);alertBox('متن ثبت شد ولی فایل آپلود نشد: '+e.message);return}}add0(type,o)};
+const card0=card;card=(id,v)=>{const c=card0(id,v);if(v.media&&!(v.type=='letter'&&v.by!=me&&v.open>new Date().toISOString().slice(0,10)))c.insertBefore(show(blob(v.media),v.video),c.lastChild);return c};
+function place(img,p){img.style.objectPosition=p.x+'% '+p.y+'%';img.style.transformOrigin=p.x+'% '+p.y+'%';img.style.transform='scale('+p.z+')'}
+cover=V=>{const k=tab,saved=items['photo_'+k],d=draft&&draft.tab==k?draft:null,p=d||saved,c=el('div',null,{className:'cover'});
+ let img;if(p){img=el('img',null,{src:d&&d.url?d.url:blob(p.text)});place(img,{x:p.x??50,y:p.y??50,z:p.z??1});c.append(img)}else c.style.backgroundImage=scene(...art[k]).replaceAll('e63973','c0392b');
+ c.append(el('b',tabs[k]));V.append(c,el('article',poems[(dayNo()+Object.keys(tabs).indexOf(k))%poems.length],{className:'verse'}));
+ if(!assets)return;
+ if(d){for(const [n,label,min,max,step] of [['x','چپ و راست',0,100,1],['y','بالا و پایین',0,100,1],['z','بزرگ‌نمایی',1,3,.05]]){const r=el('input',null,{type:'range',min,max,step});r.value=d[n];r.oninput=()=>{d[n]=+r.value;place(img,d)};V.append(el('small',label),r)}
+  V.append(el('button','ذخیره',{className:'on',onclick:async e=>{e.target.disabled=true;try{const text=d.file?(await assets.upload(d.file)).id:d.text;draft=null;put('photo_'+k,{type:'photo',text,x:d.x,y:d.y,z:d.z})}catch(x){e.target.disabled=false;alertBox('ذخیره نشد: '+x.message)}}}),el('button','انصراف',{onclick:()=>{draft=null;draw()}}));return}
+ V.append(picker('image/*',file=>{draft={tab:k,file,url:URL.createObjectURL(file),x:50,y:50,z:1};draw()},'📷 انتخاب عکس جلد'));
+ if(saved)V.append(el('button','✏️ تنظیم عکس',{onclick:()=>{draft={x:50,y:50,z:1,...saved,tab:k};draw()}}),el('button','حذف عکس',{onclick:()=>put('photo_'+k,null)}))};
+const draw0=draw;draw=()=>{draw0();if(!ready||!items['name_'+me])return;const V=$('view');
+ if(tab=='ifonly')V.insertBefore(form([['ای کاش…','area']],([text])=>add('ifonly',{text})),V.querySelector('article:not(.verse)'));
+ if(tab=='fal'){const [v,m]=fals[dayNo()%fals.length];V.append(el('article',v,{className:'verse'}),el('article','تعبیر: '+m),el('a','غزل کامل در گنجور',{href:'https://ganjoor.net/hafez',target:'_blank',rel:'noopener'}))}};
+if(ready)draw();
+</script><style>
+.fall{display:none}.leaf{position:fixed;top:-40px;pointer-events:none;z-index:5;animation:petal 11s linear forwards}
+#fab{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:8;background:#b23a1e;border-radius:40px;box-shadow:0 4px 14px #0008}
+#menu{position:fixed;inset:0;z-index:9;background:#220c06f5;overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 30px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.grid button{min-height:74px;padding:6px}
+body.list nav{display:none}
+</style><script>
+const pref=(k,v)=>{try{if(v===undefined)return localStorage.getItem('us_'+k);localStorage.setItem('us_'+k,v)}catch(e){}return null};
+const maple='M20 2l4 8 6-3-2 10 9-1-5 7 6 4-12 4 1 5-6-2v5h-2v-5l-6 2 1-5-12-4 6-4-5-7 9 1-2-10 6 3z',oval='M20 2C36 12 34 30 21 34v5h-2v-5C6 30 4 12 20 2z',heartPath='M20 36C-6 18 8-4 20 11 32-4 46 18 20 36z',bloom='M20 20C10 0 30 0 20 20C40 10 40 30 20 20C30 40 10 40 20 20C0 30 0 10 20 20z',flake='M20 2v36M4 11l32 18M4 29l32-18M15 5l5 5 5-5M15 35l5-5 5 5';
+const seasons={spring:{n:'🌸 بهار',s:[bloom,oval],c:[['#ffd9c7','#8fbf5a'],['#fff1c9','#e9967a'],['#f7b267','#6a994e']]},
+ summer:{n:'🌻 تابستان',s:[oval,bloom],c:[['#ffc53d','#f08a24'],['#5f9e4a','#ffd166'],['#ef6c3b','#f4b942']]},
+ autumn:{n:'🍁 پاییز',s:[maple,oval],c:[['#d9481c','#e9a21b'],['#a4161a','#c8741a'],['#b5651d','#d9a441']]},
+ winter:{n:'❄️ زمستان',s:[flake,flake],c:[['#fff6e6','#f2d0a4'],['#ffffff','#cfe3f0'],['#ffe3c2','#ffffff']]}};
+const season=()=>{const p=pref('season');if(seasons[p])return p;const m=+new Intl.DateTimeFormat('en-u-ca-persian',{month:'numeric'}).format(new Date());return ['spring','summer','autumn','winter'][Math.floor((m-1)/3)]};
+setInterval(()=>{if(document.hidden||pref('still')=='1'||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const S=seasons[season()],w=Math.floor(dayNo()/7),love=Math.random()<.25,d=love?heartPath:S.s[Math.random()<.5?w%2:0],col=love?'#c0392b':S.c[w%3][Math.random()*2|0],line=d==flake;
+ const i=el('img',null,{className:'leaf',alt:'',src:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="'+d+'" fill="'+(line?'none':col)+'" stroke="'+(line?col:'#0004')+'" stroke-width="'+(line?2:1)+'"/>'+(line||love?'':'<path d="M20 36V9M20 24l-8-8M20 24l8-8" stroke="#0005" fill="none"/>')+'</svg>')});
+ i.style.left=Math.random()*92+'%';i.style.width=16+Math.random()*18+'px';document.body.append(i);setTimeout(()=>i.remove(),11000)},800);
+const unseen=k=>all(k=='home'?'think':k).filter(([,v])=>v.by!=me&&v.at>+(pref('seen_'+k)||0)).length;
+function menu(){document.getElementById('menu')?.remove();const M=el('div',null,{id:'menu'}),close=()=>M.remove();
+ M.append(el('button','✕ بستن',{onclick:close}));
+ const q=el('input',null,{placeholder:'🔍 جستجو در نوشته‌ها…'}),res=el('div'),g=el('div',null,{className:'grid'});
+ q.oninput=()=>{res.replaceChildren();const t=q.value.trim();if(t)Object.values(items).filter(v=>tabs[v.type]&&v.text?.includes(t)&&!(v.type=='letter'&&v.by!=me&&v.open>new Date().toISOString().slice(0,10))).slice(0,20).forEach(v=>res.append(el('button',tabs[v.type]+': '+v.text.slice(0,50),{onclick:()=>{close();go(v.type)}})))};
+ for(const [k,t] of Object.entries(tabs)){const n=unseen(k);g.append(el('button',t+(n?' ('+n.toLocaleString('fa')+' تازه)':''),{className:k==tab?'on':'',onclick:()=>{close();go(k)}}))}
+ const set=(label,fn)=>el('button',label,{onclick:()=>{fn();draw();menu()}}),list=pref('view')=='list',still=pref('still')=='1',big=pref('big')=='1';
+ const sel=el('select');for(const [k,t] of [['auto','فصل: خودکار (طبق تقویم)'],...Object.entries(seasons).map(([k,s])=>[k,s.n])])sel.append(el('option',t,{value:k}));sel.value=pref('season')||'auto';sel.onchange=()=>{pref('season',sel.value);draw()};
+ M.append(q,res,g,set(list?'📖 حالت ورقه‌ای':'🗂 حالت فهرست یکجا',()=>pref('view',list?'page':'list')),set(still?'▶️ ریزش روشن':'⏸ ریزش خاموش',()=>pref('still',still?'0':'1')),set(big?'حروف عادی':'حروف درشت',()=>pref('big',big?'0':'1')),sel);
+ document.body.append(M)}
+document.body.append(el('button','💞 همه‌ی صفحه‌ها',{id:'fab',onclick:menu}));
+const bg={spring:['#1f2a10','#6b6a2a','#b5653a'],summer:['#3a1c05','#8a4a08','#c9741a'],autumn:['#220c06','#5c1f10','#8a3d14'],winter:['#120f1c','#3a2630','#7a3b2e']};
+const draw1=draw;draw=()=>{draw1();document.body.classList.toggle('list',pref('view')=='list');$('view').style.fontSize=pref('big')=='1'?'20px':'';document.body.style.background='linear-gradient('+bg[season()].join()+') fixed';if(ready)pref('seen_'+tab,Date.now())};
+if(pref('view')=='list')menu();draw();
+</script><style>#now{text-align:center;color:#ffd9a0;margin-bottom:8px}
+#view .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}#view .cal button{padding:4px 0;border-radius:8px;line-height:1.3;min-height:44px}#view .cal button.on{background:#b23a1e;color:#fff}</style>
+<script>
+function clock(t){return new Date(t).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})}
+const nowEl=el('div',null,{id:'now'});document.querySelector('h1').after(nowEl);
+const tick=()=>nowEl.textContent=fmt(Date.now(),{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+clock(Date.now());tick();setInterval(tick,1000);
+tabs.cal='🗓 تقویم';art.cal=['#c4622d','#4a1a10'];
+let picked=new Date(),month=new Date();
+const jd=d=>+new Intl.DateTimeFormat('en-u-ca-persian',{day:'numeric'}).format(d);
+const shift=(d,n)=>{const x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate()+n);return x};
+const labels={think:'💭 یادش افتاد',hug:'🫂 بغل فرستاد',kiss:'😘 بوسه فرستاد',reply:'↩︎ پاسخ'};
+const events=()=>Object.entries(items).filter(([,v])=>v.at&&(tabs[v.type]||labels[v.type])).sort((a,b)=>a[1].at-b[1].at);
+const locked=v=>v.type=='letter'&&v.by!=me&&v.open>new Date().toISOString().slice(0,10);
+const card1=card;card=(id,v)=>{const c=card1(id,v);c.firstChild.textContent+=' · '+clock(v.at);return c};
+function calendar(V){const first=shift(month,1-jd(month)),days=[first];
+ for(let d=shift(first,1);jd(d)!=1;d=shift(d,1))days.push(d);
+ const nav=el('div',null,{className:'row'});
+ nav.append(el('button','ماه قبل',{onclick:()=>{month=shift(first,-1);draw()}}),el('b',fmt(first,{month:'long',year:'numeric'})),el('button','ماه بعد',{onclick:()=>{month=shift(first,32);draw()}}));
+ const g=el('div',null,{className:'cal'}),has=new Set(events().map(([,v])=>new Date(v.at).toDateString()));
+ for(const w of ['ش','ی','د','س','چ','پ','ج'])g.append(el('small',w));
+ for(let i=0;i<(first.getDay()+1)%7;i++)g.append(el('span'));
+ days.forEach(d=>g.append(el('button',jd(d).toLocaleString('fa')+(has.has(d.toDateString())?' ❤':''),{className:d.toDateString()==picked.toDateString()?'on':'',onclick:()=>{picked=d;draw()}})));
+ V.append(nav,g,el('b',fmt(picked)));
+ const list=events().filter(([,v])=>new Date(v.at).toDateString()==picked.toDateString());
+ if(!list.length)V.append(el('article','این روز هنوز چیزی ثبت نشده.'));
+ list.forEach(([,v])=>{const c=el('article');c.append(el('small',clock(v.at)+' · '+who(v.by)+' · '+(labels[v.type]||tabs[v.type])));
+  if(v.text)c.append(el('div',locked(v)?'🔒 نامه‌ی بسته':v.text));if(v.media&&!locked(v))c.append(show(blob(v.media),v.video));V.append(c)})}
+const draw2=draw;draw=()=>{draw2();if(ready&&items['name_'+me]&&tab=='cal')calendar($('view'))};draw();
+</script><style>.full{position:fixed;inset:0;z-index:20;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:12px;padding:30px 22px;background:radial-gradient(circle at 50% 30%,#8a2a14,#1c0805 75%);text-align:center;white-space:pre-wrap}
+#lock{z-index:30}.full input{max-width:260px;text-align:center}.env{font-size:110px;animation:beat 1.2s infinite}@keyframes beat{50%{transform:scale(1.15) rotate(-4deg)}}
+.full article{width:100%;max-width:420px;box-sizing:border-box;background:#fff5e4;color:#46200f;font-family:Gulzar,Vazirmatn;line-height:2.6;animation:rise 1s both}@keyframes rise{from{opacity:0;transform:translateY(60px) scale(.8)}}</style>
+<script>
+tabs.names='💍 اسم‌ها';art.names=['#d9a441','#5a2d0c'];
+function namesPage(V){const box=el('article'),mine=el('input'),love=el('input');
+ mine.value=items['name_'+me]?.text||'';love.value=items['nick_'+me]?.text||'';
+ box.append(el('small','اسم خودت'),mine,el('small','تو عشقت رو چی صدا می‌کنی؟ (مثلاً ماه من، نازنینم)'),love,
+  el('button','ذخیره 🤍',{className:'on',onclick:()=>{const a=mine.value.trim(),b=love.value.trim();if(!a)return;mine.value=love.value='';put('name_'+me,{type:'name',text:a});put('nick_'+me,b?{type:'name',text:b}:null);heart('💍')}}),
+  el('button','⇄ جابه‌جا کردن این دو',{onclick:()=>{[mine.value,love.value]=[love.value,mine.value]}}));
+ V.append(box)}
+const hidden=v=>v.type=='letter'&&v.open>new Date().toISOString().slice(0,10);
+const kindOf=v=>v.type=='reply'?items[v.ref]?.type:['think','hug','kiss'].includes(v.type)?'home':v.type;
+function surprise(list){const o=el('div',null,{className:'full',id:'gift'});
+ const open=el('button','با عشق بازش کن 💞',{onclick:()=>{o.replaceChildren();for(let i=0;i<18;i++)setTimeout(()=>heart(['💗','🌹','✨'][i%3]),i*120);
+   list.slice(0,8).forEach(([,v],i)=>{const c=el('article',{hug:'🫂 یه بغل محکم برات فرستاد',kiss:'😘 یه بوسه برات فرستاد',think:'💭 یادت افتاد'}[v.type]||(hidden(v)?'💌 یه نامه‌ی بسته داری':v.text));c.style.animationDelay=i*.6+'s';
+    c.append(el('small','\n'+fmt(v.at)+' · '+clock(v.at)));if(v.media&&!hidden(v))c.append(show(blob(v.media),v.video));o.append(c)});
+   o.append(el('button','بستن 🤍',{onclick:()=>o.remove()}))}});
+ o.append(el('div','💌',{className:'env'}),el('h2',who(list[0][1].by)+' برات یه چیزی گذاشته…'),open);document.body.append(o)}
+const draw3=draw;draw=()=>{const since=+(pref('seen_'+tab)||0);
+ const fresh=ready&&items['name_'+me]?Object.entries(items).filter(([,v])=>v.at>since&&v.by&&v.by!=me&&kindOf(v)==tab).sort((a,b)=>b[1].at-a[1].at):[];
+ draw3();if(ready&&items['name_'+me]&&tab=='names')namesPage($('view'));
+ if(fresh.length&&!document.getElementById('gift'))surprise(fresh)};
+const hash=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('us:'+t)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+function lock(){if(document.getElementById('lock'))return;const o=el('div',null,{className:'full',id:'lock'}),saved=pref('pin'),a=el('input',null,{type:'password',inputMode:'numeric',placeholder:saved?'رمز':'رمز تازه (حداقل ۴ رقم)'}),b=el('input',null,{type:'password',inputMode:'numeric',placeholder:'تکرار رمز'}),m=el('small');
+ const enter=async()=>{if(saved){if(await hash(a.value)==saved)o.remove();else{m.textContent='رمز درست نیست.';a.value=''}}
+  else if(a.value.length<4||a.value!=b.value)m.textContent='حداقل ۴ رقم و هر دو یکسان.';else{pref('pin',await hash(a.value));o.remove()}};
+ o.append(el('div','🔐',{className:'env'}),el('h2',saved?'دفتر ما':'برای دفتر رمز بذار'),a);if(!saved)o.append(b);o.append(el('button','ورود 🤍',{onclick:enter}),m);document.body.append(o)}
+let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(away&&Date.now()-away>60000)lock()});
+lock();draw();
+</script><script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+navigator.storage&&navigator.storage.persist&&navigator.storage.persist();
+assets={upload:async f=>{await navigator.serviceWorker.ready;const id='m'+Date.now();await(await caches.open('us-media')).put(location.origin+'/_blob/'+id,new Response(f,{headers:{'Content-Type':f.type}}));return{id}}};
+const menu0=menu;menu=()=>{menu0();const M=document.getElementById('menu');
+ M.append(el('button','💾 پشتیبان‌گیری از نوشته‌ها',{onclick:()=>{const a=el('a',null,{href:URL.createObjectURL(new Blob([JSON.stringify(items)],{type:'application/json'})),download:'daftar-backup.json'});a.click()}}),
+ picker('.json,application/json',async f=>{try{Object.assign(items,JSON.parse(await f.text()));localStorage.setItem('us',JSON.stringify(items));M.remove();draw()}catch(e){alert('فایل پشتیبان خوانده نشد.')}},'📂 برگرداندن پشتیبان'))};
+document.getElementById('fab').onclick=()=>menu();draw();
+</script></body></html>
